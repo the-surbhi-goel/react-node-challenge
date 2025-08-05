@@ -1,8 +1,8 @@
-module.exports = {
-  sorter,
-};
+// module.exports = {
+//   sorter,
+// };
 
-function sorter(field, objectList, direction = 'asc') {
+export function sorter(field, objectList, direction = 'asc') {
   const allowedFields = ['mass', 'height', 'name'];
   const numberFields = ['mass', 'height'];
 
@@ -13,7 +13,7 @@ function sorter(field, objectList, direction = 'asc') {
   function parser(v) {
     const isNumberType = numberFields.includes(field);
     if (isNumberType) {
-      v = parseFloat(v.toString().replace(/[^0-9\.\-]/, ''));
+      v = parseFloat(v.toString().replace(/[^0-9\.\-]/g, ''));
       if (isNaN(v)) v = 0;
     }
     return v;

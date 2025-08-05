@@ -22,11 +22,11 @@ When you load up the app, you'll notice there is a breadcrumb at the top of the 
 Update the application to Node 22 and convert the server from CommonJS to ESM.
 
 ## Challenge 5 - Analyze this
-
+### Have no idea about EC2 instances
 Pretend we're a startup and this app is a production application. We have 10 customers where we deploy this app for each of them on EC2 instances, thus we are currently running 10 total EC2 instances. For each instance, the data in the application is that single customer's data, where the swapi api represents their endpoints directly. They are quite happy with the design and speed of the app. However, our startup wants to expand this application to 1000 customers, each will have unique data and endpoints where some customers may have millions of records on these pages. We know that pulling the data completely dynamically whenever the application loads is not feasible, so there will be some sort of storage solution to cache the data. We also know that customers will update this data, so we will need to update the cached data on our side according to what each individual customer needs. Lastly, we think having individual EC2 instances is overly expensive and not easily maintainable, so we need something cheaper and more scalable.
 
 Please analyze the current application and provide ideas and steps that might be required to take our startup to the next level to support these needs! Please analyze architecture needs, but also possible changes we need to make to the application itself to support this scaling round.
 
 ## Bonus Challenge - Wookiee!
-
+### wookiee format have missing some double quotes
 We will not judge you _at all_ for not performing this challenge. However, it is added for your enjoyment for a much harder coding challenge if you so desire. The swapi api has an optional query param of `format=wookiee` that converts the response to wookiee! The challenge is to append that query param to all api requests and get the app still working. Good luck!

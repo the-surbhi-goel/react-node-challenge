@@ -1,12 +1,17 @@
-const { sorter } = require('../utils');
-const starWarsController = require('../controllers/starWars');
+// const { sorter } = require('../utils');
+// const starWarsController = require('../controllers/starWars');
+import { sorter } from '../utils.mjs';
+import starWarsController from '../controllers/starWars.mjs';
 
-const router = require('express').Router();
+// const router = require('express').Router();
+import express from 'express';
+const router = express.Router();
 
 router.get('/planets', getPlanets);
 router.get('/people', getPeople);
 
-module.exports = router;
+// module.exports = router;
+export default router;
 
 
 async function getPlanets(req, res) {
@@ -39,7 +44,6 @@ async function getPeople(req, res) {
 
   try {
     const people = await starWarsController.getPeople();
-    console.log("people ", people);
     const peopleList = Object.values(people);
 
     if (sortBy) {

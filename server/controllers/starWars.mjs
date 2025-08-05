@@ -1,18 +1,22 @@
-const { default: axios } = require("axios");
-const https = require("https");
+// const { default: axios } = require("axios");
+import axios from 'axios';
+
+// const https = require("https");
+import https from 'https';
 
 const api = "https://swapi.dev/api";
 const cache = {}; // cache not frozen for this file, but outputs to other files will be frozen
 
-module.exports = {
-  getPeople,
-  getPlanets,
-  getPlanetsWithResidents,
-};
+// module.exports = {
+//   getPeople,
+//   getPlanets,
+//   getPlanetsWithResidents,
+// };
+
+export default { getPeople, getPlanets, getPlanetsWithResidents };
 
 async function getPeople(sortBy) {
   const rootApi = api + "/people";
-  console.log("Test1 people api ", rootApi);
   const cacheKey = "people";
   return getResults(rootApi, cacheKey);
 }
@@ -48,7 +52,6 @@ async function getResults(rootApi, cacheKey) {
   }
 
   async function getPage(nextPage, skipNext = true) {
-    console.log("test1 ", nextPage);
     try {
       const agent = new https.Agent({
         rejectUnauthorized: false,
@@ -56,9 +59,10 @@ async function getResults(rootApi, cacheKey) {
       const { data } = await axios.get(nextPage, {
         httpsAgent: agent,
       });
-      console.log("data ", data);
 
-      data.forEach((item) => {
+      console.log(data?.results);
+      
+      data?.results.forEach((item) => {
         const id = item.url.replace(rootApi, "").replace(/\//g, "");
         item.id = parseInt(id); // make things easier for the front-end
         cache[cacheKey][id] = item;
@@ -74,10 +78,8 @@ async function getResults(rootApi, cacheKey) {
   }
 
   if (Object.keys(cache[cacheKey]).length === 0) {
-    console.log("If");
     await getPage(rootApi, false);
   } else {
-    console.log("else");
     console.log(`"${cacheKey}" | pulling from existing cache`);
   }
 
